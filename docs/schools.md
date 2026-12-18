@@ -55,3 +55,67 @@ filled, and they're now on the roadmap:
   the whole project.
 - **Relocation** — recompute angles and houses for a different place. Cheap once the core
   exists, and useful to every pack.
+
+---
+
+## What the engine measured (Phase 2)
+
+The three structural axes below were stated as predictions when this document was first
+written. They have now been run. Figures are from one chart; the point is the shape of the
+disagreement, not the particular numbers.
+
+### Axis 1 — what an orb attaches to
+
+| Pack | Model | Consequence |
+|---|---|---|
+| `modern-western` | symmetric: orb belongs to the **aspect** | conjunction 8°, quincunx 3°, regardless of which bodies |
+| `hellenistic` | moiety: orb belongs to the **bodies**, halved and summed | Sun–Saturn gets (15+9)/2 = 12°; Mercury–Venus gets 7° |
+| `uranian` | symmetric, but ≤1.5° throughout | almost nothing is in orb at any moment |
+| `hatch` | **no orb at all** — a lead/lag window keyed to the *moving* body, with a peak that need not sit at exactitude | Mars 6° applying / 1° separating, peak 2° *before* exact; Jupiter 1° / 6°, peak 2° *after* |
+
+The hatch model is the only one of the four under which an aspect can be at its strongest
+when it is not exact, and the only one that is not symmetric about exactitude. Everything
+else in this table is a parameter change; that is a different shape of claim.
+
+### Axis 2 — what houses are counted from
+
+`hatch` reads transits through whole signs counted **from the Sun sign**. Every other pack
+counts from the Ascendant or from a quadrant system. Two charts with the same Ascendant and
+different Sun signs get different house delineations under hatch and identical ones
+elsewhere.
+
+### Axis 3 — whether 150° is an aspect
+
+This is the one that produces a flat contradiction rather than a difference of degree:
+
+| Pack | 150° |
+|---|---|
+| `hatch` | inconjunct, weight **0.85** — promoted deliberately; the mainstream's low weight is called an error |
+| `modern-western` | quincunx, weight 0.30 |
+| `hellenistic` | **aversion** — signs that cannot see each other; a relation of *non-relation* |
+| `uranian` | excluded outright; soft and minor aspects held non-diagnostic |
+
+The same 30° angle is read the same four ways. `astro compare` labels these rows
+`[contradicted]` rather than folding them into a spread, because no weighting reconciles
+"this is a major aspect" with "no relationship is possible here".
+
+### A fourth axis the comparison found on its own
+
+Packs do not all mean the same thing by "the node". `hatch` and `modern-western` read the
+**true** node; `hellenistic` and `uranian` are set here to the **mean** node, which is an
+editorial choice recorded in both packs rather than a sourced one. The two points differ by
+up to about 1.8°, so packs disagreeing here are not reading the same sky, and any row
+involving a node carries that caveat.
+
+### What the packs do *not* say
+
+Reported as omissions rather than as silence, because they are not the same thing:
+
+- `hellenistic` holds that only the seven cast rays. The nodes and the lots are read by sign
+  and place, so they are not aspected. That is doctrine.
+- `hellenistic` has no moiety for an angle, so planet-to-Ascendant contacts are not scored.
+  That is a gap, and it is labelled as one rather than filled with an invented orb.
+- `hatch` defines its windows for *transiting* bodies. Applying them to a natal pair keys
+  them to the faster of the two, which is a substitution; every such contact is flagged.
+- `hatch` supplies no numeric orbs anywhere. Every figure in `influence_windows` is seeded
+  and is expected to be tuned against logged events, never presented as the book's.

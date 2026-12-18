@@ -13,6 +13,12 @@ zodiac: tropical
 bodies:
   planets: [sun, moon, mercury, venus, mars, jupiter, saturn, uranus, neptune, pluto]
   points: [north_node, aries_point]
+  node_type: mean            # CHOSEN, not sourced. Witte-Lefeldt worked from the
+                             # ephemerides of the day, which tabulated the mean node.
+  disputed:
+    node_type: "mean node chosen on the grounds of period practice; the Hamburg School
+                literature available to me does not state a preference"
+
   angles: [asc, mc]
   transneptunian:            # Uranian proper; cosmobiology (Ebertin) DROPS these
     enabled: true

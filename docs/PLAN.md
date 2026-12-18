@@ -195,7 +195,7 @@ Each phase is independently useful — you can stop at any point and still have 
 |---|---|---|
 | **0. Foundation** | Repo scaffold, `ephem` core, golden-file tests | Positions + cusps match astro.com to <1″ on the reference set, incl. high latitude |
 | **1. Natal** | Chart model, SVG wheel, positions/aspects tables, both house frames | Your chart renders correctly and the "zodiac houses" frame agrees with the book's own examples |
-| **2. Doctrine** | School-pack loader, aspect engine, asymmetric windows, ranking | Swapping `hatch` ↔ `modern-western` visibly changes the aspect list and ordering |
+| **2. Doctrine** ✅ | School-pack loader, aspect engine, asymmetric windows, ranking, cross-school compare | **Met.** Swapping `hatch` ↔ `modern-western` over one chart gives 146 distinct contacts against 42, and a different top three. `astro compare` prints both readings and every disagreement. |
 | **3. Corpus** | EPUB ingest, factor tagging, review pass, FTS + embeddings | A factor query returns the right passages with IDs; spot-check accuracy on 50 sampled passages |
 | **4. Time** | Event search, timeline scrubber + URL state, time-band view, transit calendar | Scrub a year of your life and see correct exact-hit dates, stations, shadows, ingresses |
 | **5. Reading** | Assembled cited readings, ranked daily view | A day's reading is traceable line-by-line to passages |
@@ -206,6 +206,13 @@ Each phase is independently useful — you can stop at any point and still have 
 
 Phases 0–2 are a couple of focused sessions. Phase 3 is the one with real grind in it — the
 tagging review is where accuracy is won or lost, and it's worth doing slowly.
+
+Phase 7 ("Compare") was meant to come late, after the corpus and the reading layer. In
+practice the comparison had to be built in Phase 2, because the aspect engine cannot be
+written without deciding what an orb attaches to, and that question has three different
+answers across the packs. Building one answer and retrofitting the others would have made
+whichever was written first the default the rest deviate from. What remains of Phase 7 is
+the side-by-side *view*, not the machinery.
 
 ---
 

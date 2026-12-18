@@ -14,6 +14,13 @@ zodiac: tropical
 bodies:
   planets: [sun, moon, mercury, venus, mars, jupiter, saturn]   # seven visible only
   points: [north_node, south_node, lot_of_fortune, lot_of_spirit]
+  node_type: mean            # CHOSEN, not sourced. Hellenistic practice worked from
+                             # mean-motion tables; the true node is a modern computed
+                             # quantity. Defensible, but it is my reading, not a text's.
+  disputed:
+    node_type: "mean node chosen on the grounds that ancient tables gave mean motion;
+                no surviving text states a preference, so this is an editorial choice"
+
   asteroids: []
   angles: [asc, dsc, mc, ic]
   excluded: [uranus, neptune, pluto, chiron]
@@ -56,6 +63,16 @@ aspects:                    # Ptolemaic only. 30 and 150 are AVERSION, not aspec
   - {name: trine,       angle: 120, class: major, weight: 0.75}
   - {name: square,      angle: 90,  class: major, weight: 0.85}
   - {name: sextile,     angle: 60,  class: major, weight: 0.60}
+  cast_by: [sun, moon, mercury, venus, mars, jupiter, saturn]
+  cast_by_note: "Only the seven cast rays. The nodes and the lots are reckoned by the
+                 sign and the place they fall in, not by the rays they throw, and no
+                 moiety is recorded for them. Omitting them is doctrine, not a gap in
+                 this pack."
+  angle_orb_model: unknown
+  angle_orb_note: "Planets do aspect the Ascendant and Midheaven, but the moiety model
+                   gives no orb for a point that is not a body. No figure is supplied
+                   here because none is attested; planet-to-angle contacts are omitted
+                   and reported as omitted rather than given an invented orb."
   aversion: [30, 150]
   aversion_note: "Signs that cannot see each other. A relationship of NON-relation --
                   the opposite of the hatch pack, which promotes the 150."

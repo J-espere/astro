@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import argparse
 
-from . import _chart, _doctrine, _verify
+from . import _chart, _compare, _doctrine, _verify
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -18,6 +18,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
     _chart.add_parser(sub)
+    _compare.add_parser(sub)
     _doctrine.add_parsers(sub)
     _verify.add_parser(sub)
     args = parser.parse_args(argv)
