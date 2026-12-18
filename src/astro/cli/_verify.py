@@ -31,6 +31,24 @@ def run(args: argparse.Namespace) -> int:
     print("astro.com and astrologerapp both run the Swiss Ephemeris, so agreeing with them")
     print("shows only that it is being called the same way.\n")
 
+    # Name the data files answering, not just the code. These are fetched, not
+    # committed, so they can change under the project; the DE number says which
+    # JPL run the Swiss files were built from.
+    ephem.position(2451545.0, "sun")
+    ephem.position(2451545.0, "chiron")
+    provenance = ephem.file_provenance()
+    if provenance:
+        print("data files answering (fetched, not committed):")
+        for f in provenance:
+            print(f"  {f.slot:10s} {f.path:14s} DE{f.jpl_denum}  "
+                  f"{f.size_bytes:>9,d} B  sha256 {f.sha256[:12]}")
+        denums = {f.jpl_denum for f in provenance}
+        if len(denums) > 1:
+            print(f"  NOTE: files disagree on JPL ephemeris: {sorted(denums)}")
+        print()
+    else:
+        print("could not identify the data files answering.\n")
+
     worst = (0.0, "")
     failures = 0
     bodies = ephem.CLASSICAL_TEN + ("chiron",)

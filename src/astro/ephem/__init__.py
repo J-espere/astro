@@ -8,10 +8,12 @@ touching any of this.
 from . import timeline as timeline  # re-exported: cli catches timeline.TimeError
 from .backend import (
     EphemerisError,
+    FileProvenance,
     Reading,
     Source,
     SourceSubstituted,
     data_files_present,
+    file_provenance,
     init,
 )
 from .bodies import CLASSICAL_TEN, TRANSNEPTUNIAN, VISIBLE_SEVEN, Body, Kind
@@ -41,10 +43,12 @@ from .timeline import chart_moment, from_julian_day, is_ambiguous, julian_day, t
 
 __all__ = [
     "CLASSICAL_TEN", "TRANSNEPTUNIAN", "VISIBLE_SEVEN", "SIGNS",
-    "Body", "EphemerisError", "Hit", "HouseSystem", "HouseSystemUndefined", "Houses",
+    "Body", "EphemerisError", "FileProvenance", "Hit", "HouseSystem",
+    "HouseSystemUndefined", "Houses",
     "Ingress", "Kind", "Position", "Reading", "Retrograde", "Source",
     "SourceSubstituted", "Station",
-    "chart_moment", "data_files_present", "exact_aspects", "from_julian_day",
+    "chart_moment", "data_files_present", "exact_aspects", "file_provenance",
+    "from_julian_day",
     "house_of_whole_sign", "houses", "ingresses", "init", "is_ambiguous",
     "julian_day", "position", "positions", "retrogrades", "returns", "separation",
     "stations", "to_utc", "whole_sign_from", "wrap180",

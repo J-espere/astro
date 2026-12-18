@@ -165,3 +165,60 @@ def close() -> None:
     global _ephe_path
     swe.close()
     _ephe_path = None
+
+
+# Which swisseph internal file slot holds which data file.
+_FILE_SLOTS = {0: "planets", 1: "moon", 2: "asteroids"}
+
+
+@dataclass(frozen=True, slots=True)
+class FileProvenance:
+    """Which ephemeris data actually answered: the files, and the JPL run behind them."""
+
+    slot: str
+    path: str
+    jd_start: float
+    jd_end: float
+    jpl_denum: int        # e.g. 431 or 441 -- the JPL development ephemeris
+    sha256: str
+    size_bytes: int
+
+
+def file_provenance() -> list[FileProvenance]:
+    """Identify the Swiss Ephemeris data files currently serving positions.
+
+    The data files are fetched rather than committed, so they can change under
+    the project without a line of code changing. When that happened once, every
+    position moved by a few thousandths of an arcsecond and it surfaced only as
+    unexplained golden-file drift, which is exactly the kind of silent
+    substitution this project refuses. Recording the JPL ephemeris number and
+    the file hashes makes the next such change announce itself as what it is.
+
+    Call after at least one position has been computed: swisseph reports a slot
+    only once it has opened the file.
+    """
+    import hashlib
+
+    found: list[FileProvenance] = []
+    for slot, label in _FILE_SLOTS.items():
+        try:
+            path, jd_start, jd_end, denum = swe.get_current_file_data(slot)
+        except Exception:
+            continue
+        if not path:
+            continue
+        file = Path(path)
+        if not file.is_file():
+            continue
+        found.append(
+            FileProvenance(
+                slot=label,
+                path=file.name,
+                jd_start=jd_start,
+                jd_end=jd_end,
+                jpl_denum=denum,
+                sha256=hashlib.sha256(file.read_bytes()).hexdigest(),
+                size_bytes=file.stat().st_size,
+            )
+        )
+    return found
