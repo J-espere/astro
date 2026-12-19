@@ -61,7 +61,7 @@ EPOCH_MATCH_DAYS = 1e-5
 
 
 def _row_julian_day(stamp: str) -> float:
-    """Parse Horizons' '1998-Nov-18 21:11:00.010' back into a Julian day (UT)."""
+    """Parse Horizons' '1985-Jul-13 14:30:00.000' back into a Julian day (UT)."""
     moment = dt.datetime.strptime(stamp.strip(), "%Y-%b-%d %H:%M:%S.%f").replace(
         tzinfo=dt.UTC
     )

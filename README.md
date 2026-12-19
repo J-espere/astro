@@ -3,14 +3,51 @@
 A personal astrology engine: Swiss Ephemeris calculation, doctrine as swappable data, and an
 interpretation layer that accumulates your own takes over time.
 
-**Status:** calculation core and authoring layer. No UI yet.
+**Status:** calculation core, doctrine engine, authoring layer, and a local web app.
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 ./scripts/fetch_ephemeris.sh          # Swiss Ephemeris data files, not committed
-.venv/bin/python -m pytest            # 405 passing
+.venv/bin/python -m pytest            # 486 passing
+.venv/bin/python -m astro serve       # the web app, http://127.0.0.1:8765
+```
+
+## The web app
+
+```bash
+.venv/bin/python -m astro serve            # then open http://127.0.0.1:8765
+.venv/bin/python -m astro serve --port 9000
+```
+
+No web framework and nothing to install beyond the two dependencies above: it runs on the
+Python standard library. It binds to the loopback interface only, so the chart data never
+leaves the machine, and `--host` exists but says in its help what changing it means. Birth
+data you enter is kept in the browser's own storage if you press **Remember**; it is never
+written into the repository, which is public.
+
+Four views:
+
+- **Chart** — the wheel, placements in both house frames, angles and cusps, and the aspect
+  list under whichever school you pick. Every contact carries where its influence window came
+  from; hover the right-hand column.
+- **Transits** — the sky at any moment, read against the natal chart. Here the asymmetric
+  windows are used as the hatch pack actually writes them, keyed to the transiting body.
+- **Compare schools** — the doctrinal disagreements first, then every disagreement about
+  your chart, labelled `contradicted` / `unique` / `split` / `agreed`.
+- **School packs** — each pack's aspect set, weights, aversions, exclusions and disclosures.
+
+What the UI refuses to do quietly, matching the rest of the project: a house system that is
+undefined at your latitude is reported and **not** substituted until you opt in; a seeded
+number says it is seeded; a window applied outside the case its pack defines says it was
+substituted; a pack that declines to assess a pair says whether that is doctrine or a gap.
+
+## The command line
+
+```bash
 .venv/bin/python -m astro chart "1985-07-13 10:30" \
     --tz America/New_York --lat 40.7128 --lon -74.0060
+.venv/bin/python -m astro compare "1985-07-13 10:30" \
+    --tz America/New_York --lat 40.7128 --lon -74.0060 --windows
 .venv/bin/python -m astro verify      # discrepancies against JPL, in full
 ```
 

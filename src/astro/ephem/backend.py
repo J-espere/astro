@@ -72,25 +72,40 @@ class SourceSubstituted(EphemerisError):
 
 _init_lock = threading.Lock()
 _ephe_path: Path | None = None
+_per_thread = threading.local()
 
 
 def init(ephe_path: str | os.PathLike[str] | None = None) -> Path:
     """Point swisseph at the data files. Idempotent and safe to call repeatedly.
 
-    swisseph keeps this as process-global state, so this is guarded by a lock
-    and records what it set.
+    The path is PER THREAD, not process-global. This was found the hard way:
+    a worker thread that had never called set_ephe_path itself computed the Sun
+    from the Moshier theory while the main thread, in the same process, got the
+    Swiss files -- so a threaded server silently served a different ephemeris
+    than the one it reported. `SourceSubstituted` caught it; nothing else would
+    have. Each thread therefore records separately whether it has been pointed
+    at the files, and every entry point into the engine calls this.
+
+    Code that touches swisseph from more than one thread should also serialise
+    those calls: the library keeps internal file state that is not documented
+    as safe to share.
     """
     global _ephe_path
     path = Path(ephe_path) if ephe_path is not None else DEFAULT_EPHE_PATH
+    if getattr(_per_thread, "path", None) != path:
+        swe.set_ephe_path(str(path))
+        _per_thread.path = path
     with _init_lock:
-        if _ephe_path != path:
-            swe.set_ephe_path(str(path))
-            _ephe_path = path
+        _ephe_path = path
     return path
 
 
 def ephe_path() -> Path | None:
-    """The data-file path currently set, or None if init() has not run."""
+    """The data-file path most recently set, or None if init() has not run.
+
+    Process-wide, for reporting. Whether *this* thread has been pointed at it
+    is a separate question; call init() rather than checking this.
+    """
     return _ephe_path
 
 

@@ -18,7 +18,7 @@ from enum import Enum
 
 import swisseph as swe
 
-from .backend import EphemerisError
+from .backend import EphemerisError, init
 
 
 class HouseSystem(Enum):
@@ -146,6 +146,9 @@ def houses(
 
     `latitude` and `longitude` are geographic, longitude positive east.
     """
+    # The ephemeris path is per thread, so every entry point sets it. Cusps do
+    # not read the .se1 files, but the obliquity used to derive them does.
+    init()
     if not -90.0 <= latitude <= 90.0:
         raise ValueError(f"latitude {latitude} out of range")
     if not -180.0 <= longitude <= 180.0:

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>astro</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>astro</h1>
+  <label class="field">date
+    <input type="date" id="date"></label>
+  <label class="field">time
+    <input type="time" id="time"></label>
+  <label class="field">time zone
+    <input type="text" id="tz" placeholder="Area/City" size="17"></label>
+  <label class="field">latitude
+    <input type="number" id="lat" step="0.0001" placeholder="+40.7128"></label>
+  <label class="field">longitude
+    <input type="number" id="lon" step="0.0001" placeholder="-74.0060"></label>
+  <label class="field">houses
+    <select id="system">
+      <option value="placidus">Placidus</option>
+      <option value="koch">Koch</option>
+      <option value="porphyry">Porphyry</option>
+      <option value="regiomontanus">Regiomontanus</option>
+      <option value="campanus">Campanus</option>
+      <option value="equal">Equal</option>
+      <option value="vehlow">Vehlow</option>
+      <option value="whole_sign">Whole sign</option>
+      <option value="alcabitius">Alcabitius</option>
+      <option value="topocentric">Topocentric</option>
+      <option value="morinus">Morinus</option>
+      <option value="meridian">Meridian</option>
+    </select></label>
+  <button id="cast">Cast</button>
+  <button class="ghost" id="remember" title="Keep this birth data in this browser only. It is never sent anywhere and never written to the repository.">Remember</button>
+</header>
+
+<nav class="tabs">
+  <button data-view="chart" class="on">Chart</button>
+  <button data-view="transits">Transits</button>
+  <button data-view="compare">Compare schools</button>
+  <button data-view="schools">School packs</button>
+</nav>
+
+<main>
+  <div id="error"></div>
+
+  <section class="view on" id="view-chart">
+    <div class="split">
+      <div>
+        <div class="card wheel"><div id="wheel"></div></div>
+        <div class="card">
+          <h2>Ephemeris answering</h2>
+          <div id="provenance" class="muted mono"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h2>Placements</h2>
+          <table id="bodies"></table>
+          <p class="muted" style="margin:8px 0 0;font-size:12px">
+            <b>house</b> is the natal frame you chose above. <b>solar</b> is whole sign counted
+            from the Sun sign, which is the frame <i>Under A Libra God</i> uses for most of its
+            transit delineations. Both are shown because the schools disagree about which one
+            a transit should be read in.
+          </p>
+        </div>
+        <div class="card">
+          <h2>Angles and cusps</h2>
+          <table id="cusps"></table>
+        </div>
+        <div class="card">
+          <h2>Aspects <span class="muted" style="text-transform:none;letter-spacing:0">under</span>
+            <select id="school"></select></h2>
+          <div id="reading-notes"></div>
+          <div class="scroll"><table id="aspects"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-transits">
+    <div class="card">
+      <h2>Sky at</h2>
+      <div class="places">
+        <label class="field">date <input type="date" id="tdate"></label>
+        <label class="field">time <input type="time" id="ttime" value="12:00"></label>
+        <label class="field">time zone <input type="text" id="ttz" placeholder="Area/City" size="17"></label>
+        <label class="field">school <select id="tschool"></select></label>
+        <button id="run-transits">Read</button>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h2>Transiting bodies</h2>
+        <table id="moving"></table>
+      </div>
+      <div class="card">
+        <h2>Contacts to the natal chart</h2>
+        <div id="transit-notes"></div>
+        <div class="scroll"><table id="transit-aspects"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-compare">
+    <div class="card">
+      <h2>Packs to compare</h2>
+      <div class="pill-row" id="compare-picker"></div>
+      <button id="run-compare">Compare</button>
+    </div>
+    <div class="card">
+      <h2>Where these schools disagree before any chart is cast</h2>
+      <div id="doctrine"></div>
+    </div>
+    <div class="card">
+      <h2>Where they disagree about this chart</h2>
+      <div id="verdict-summary" class="note"></div>
+      <div class="scroll"><table id="verdicts"></table></div>
+    </div>
+    <div class="card">
+      <h2>Each pack's own reading</h2>
+      <div id="per-pack"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-schools">
+    <div id="school-cards"></div>
+  </section>
+</main>
+
+<footer>
+  Nothing here resolves a disagreement for you. Where two schools differ, both readings are
+  shown and attributed; where a number is seeded rather than sourced, it says so; where a
+  window or a house system was substituted, it says that too. Birth data entered here stays in
+  this browser.
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
